@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-display: "Luckiest Guy", "Lilita One", ui-rounded, system-ui, sans-serif;
+  --color-brand: #F52692;
+  --color-brand-dark: #D6177B;
+  --color-night: #111111;
+  --color-cream: #FFD0E2;
+  --color-star: #FFC53D;
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-cream);
+  color: var(--color-night);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+[id] { scroll-margin-top: 5.5rem; }
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+h1, h2 { color: var(--color-brand); text-shadow: 3px 3px 0 var(--color-night); }
+h1 { font-size: clamp(34px, 7vw, 80px); }
+h2 { font-size: clamp(30px, 5vw, 56px); }
+h3 { font-size: clamp(20px, 1rem + 1vw, 28px); }
+.dark-zone h1, .dark-zone h2 { color: #fff; text-shadow: 3px 3px 0 var(--color-brand); }
+.dark-zone h3 { color: #fff; }
+em { font-style: normal; }
+:focus-visible { outline: 3px solid var(--color-night); outline-offset: 3px; }
+.dark-zone :focus-visible { outline-color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
